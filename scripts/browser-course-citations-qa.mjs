@@ -46,7 +46,7 @@ try{
         let opened=0;
         for(const index of chosen){
           const link=links.nth(index),ref=expected[index];await link.focus();
-          if(width===1440){await link.hover();const preview=page.locator('[data-slot=hover-card-content]:visible');await preview.waitFor();assert.equal(await preview.locator('img').getAttribute('src'),ref.href);}
+          if(width===1440){await link.hover();const preview=page.locator('[data-slot=hover-card-content]:visible');await preview.locator(`img[src="${ref.href}"]`).waitFor();assert.equal(await preview.locator('img').getAttribute('src'),ref.href);}
           await page.keyboard.press('Enter');const dialog=page.locator('.source-dialog');await dialog.waitFor();
           assert.equal(await dialog.locator('#source-page').inputValue(),String(ref.page));
           assert.equal(await dialog.locator('.source-paper img').getAttribute('src'),ref.href);
