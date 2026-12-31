@@ -34,7 +34,7 @@ try{
    const pages=[['lecture-11-12',24,'/pages/lecture-11-12/24.webp'],['p2-f26-sol',9,`/papers/${locale==='zh'?'zh-cn':'en'}/practice2_f26/pages/p2-f26-sol/9.webp`],['lecture-09',8,'/pages/lecture-09/8.webp']];
    for(const [doc,page,href] of pages){
     const citation=part.locator(`[data-page-source-link="${doc}"]`);assert.equal(await citation.getAttribute('href'),href);
-    if(width===1440){await citation.hover();const preview=p.locator('[data-slot=hover-card-content]:visible');await preview.waitFor();assert.equal(await preview.locator('img').getAttribute('src'),href);}
+    if(width===1440){await citation.hover();const preview=p.locator('[data-slot=hover-card-content]:visible');await preview.locator(`img[src="${href}"]`).waitFor();assert.equal(await preview.locator('img').getAttribute('src'),href);}
     await citation.focus();await p.keyboard.press('Enter');await dialog.waitFor();
     assert.equal(await dialog.locator('#source-page').inputValue(),String(page));assert.equal(await dialog.locator('.source-paper img').getAttribute('src'),href);
     await p.keyboard.press('Escape');await dialog.waitFor({state:'detached'});assert(await citation.evaluate(node=>node===document.activeElement));
